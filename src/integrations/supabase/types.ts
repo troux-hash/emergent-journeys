@@ -39,6 +39,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           check_in: string
           check_out: string
@@ -56,7 +57,7 @@ export type Database = {
           room_type_id: string
           special_requests?: string | null
           status?: string
-          stay_range?: unknown
+          stay_range?: never
           total_price: number
           updated_at?: string
           utm_campaign?: string | null
@@ -80,7 +81,7 @@ export type Database = {
           room_type_id?: string
           special_requests?: string | null
           status?: string
-          stay_range?: unknown
+          stay_range?: never
           total_price?: number
           updated_at?: string
           utm_campaign?: string | null
@@ -118,6 +119,7 @@ export type Database = {
           visitor_email: string | null
           visitor_name: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -173,6 +175,7 @@ export type Database = {
           tested_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           competitors_mentioned?: string[] | null
           created_at?: string
@@ -230,6 +233,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -262,6 +266,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -290,6 +295,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -322,6 +328,7 @@ export type Database = {
           traveller_contact: string | null
           traveller_name: string | null
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -373,6 +380,7 @@ export type Database = {
           id: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           content_type?: string
           created_at?: string
@@ -413,6 +421,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string | null
@@ -444,6 +453,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -480,6 +490,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           created_at?: string
@@ -539,6 +550,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -632,6 +644,7 @@ export type Database = {
           whatsapp_verified: boolean
           years_operating: number | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amenities?: string[]
@@ -650,7 +663,7 @@ export type Database = {
           identity_verified?: boolean
           images?: string[]
           instagram_url?: string | null
-          is_verified?: boolean | null
+          is_verified?: never
           lat?: number | null
           lead_id?: string | null
           lifecycle_changed_at?: string
@@ -696,7 +709,7 @@ export type Database = {
           identity_verified?: boolean
           images?: string[]
           instagram_url?: string | null
-          is_verified?: boolean | null
+          is_verified?: never
           lat?: number | null
           lead_id?: string | null
           lifecycle_changed_at?: string
@@ -743,6 +756,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -777,6 +791,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -837,6 +852,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -883,6 +899,7 @@ export type Database = {
           resolved_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -930,6 +947,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -955,6 +973,7 @@ export type Database = {
           kind: string
           resolved_at: string | null
         }
+        ComputedFields: never
         Insert: {
           context?: Json | null
           created_at?: string
@@ -979,6 +998,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1076,13 +1096,16 @@ export type Database = {
           total_price: number
         }[]
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
       enquiry_queue: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           channel: string
           created_at: string
@@ -1112,7 +1135,10 @@ export type Database = {
         Args: { p_operator_id: string }
         Returns: Database["public"]["Enums"]["operator_lifecycle_stage"]
       }
-      expire_stale_pending_bookings: { Args: never; Returns: number }
+      expire_stale_pending_bookings: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       generate_baseline_queries: {
         Args: { p_operator_id: string }
         Returns: {
@@ -1120,7 +1146,10 @@ export type Database = {
           query_text: string
         }[]
       }
-      generate_enquiry_reference: { Args: never; Returns: string }
+      generate_enquiry_reference: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_booking_for_review: {
         Args: { p_booking_id: string; p_token: string }
         Returns: {
@@ -1161,7 +1190,7 @@ export type Database = {
         Returns: number
       }
       open_system_alerts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           context: Json
           created_at: string
@@ -1171,7 +1200,7 @@ export type Database = {
         }[]
       }
       operator_lifecycle_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           billing_started_at: string
           bookings_until_billing: number
@@ -1227,14 +1256,17 @@ export type Database = {
         }[]
       }
       run_enquiry_escalation: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           escalated: number
           nudged: number
         }[]
       }
       seed_baseline_tests: { Args: { p_operator_id: string }; Returns: number }
-      send_pending_review_requests: { Args: never; Returns: undefined }
+      send_pending_review_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       submit_verified_review: {
         Args: {
           p_booking_id: string
