@@ -241,7 +241,7 @@ const IntranetOperators = () => {
 
   const handleSave = async () => {
     if (!editing) return;
-    const { id, ...payload } = editing;
+    const { id, is_verified: _generatedIsVerified, ...payload } = editing;
     const { error } = await supabase.from("operators").update(payload).eq("id", id);
     if (error) {
       toast.error(error.message);
